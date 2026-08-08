@@ -1,0 +1,12 @@
+# Single-container deploy. Runs in mock mode out of the box (no key needed);
+# set TAGSMITH_ELEVENLABS_API_KEY in the environment to synthesize real v3 audio.
+services:
+  tagsmith:
+    build: .
+    # Loopback-only publish — front it with your own ingress/reverse proxy.
+    ports:
+      - "127.0.0.1:8150:8000"
+    environment:
+      TAGSMITH_ELEVENLABS_API_KEY: "${TAGSMITH_ELEVENLABS_API_KEY:-}"
+      TAGSMITH_MOCK: "${TAGSMITH_MOCK:-false}"
+    restart: unless-stopped
