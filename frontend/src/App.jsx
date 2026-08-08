@@ -81,6 +81,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="aurora" aria-hidden="true" />
       <header className="topbar">
         <div className="brand">
           <span className="logo">[ ]</span>

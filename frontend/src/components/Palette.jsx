@@ -5,13 +5,14 @@ export default function Palette({ categories, onInsert }) {
   return (
     <div>
       {Object.entries(categories).map(([cat, tags]) => (
-        <div className="palette__group" key={cat}>
+        <div className={`palette__group ${cat}`} key={cat}>
           <div className="palette__label">{cat}</div>
           <div className="palette">
-            {tags.map((t) => (
+            {tags.map((t, i) => (
               <button
                 key={t}
                 className="chip"
+                style={{ '--i': i }}
                 title={`Insert [${t}]`}
                 onClick={() => onInsert(`[${t}]`)}
               >

@@ -59,7 +59,11 @@ export default function Studio({ scriptLines }) {
         </div>
 
         <div style={{ marginTop: 14 }}>
-          <button className="btn-accent" onClick={generate} disabled={busy}>
+          <button
+            className={`btn-accent${busy ? ' busy' : ''}`}
+            onClick={generate}
+            disabled={busy}
+          >
             {busy ? 'Synthesizing…' : 'Generate A / B'}
           </button>
         </div>
@@ -70,7 +74,7 @@ export default function Studio({ scriptLines }) {
 
 function Variant({ tag, text, setText, audio }) {
   return (
-    <div className="variant">
+    <div className={`variant ${tag.toLowerCase()}`}>
       <div className="variant__head">
         <span className="variant__tag">{tag}</span>
         <span className="hint">Variant {tag}</span>

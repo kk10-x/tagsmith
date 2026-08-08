@@ -15,9 +15,9 @@ export default function Waveform({ url }) {
     const ws = WaveSurfer.create({
       container: containerRef.current,
       height: 44,
-      waveColor: '#3a496b',
-      progressColor: '#22c55e',
-      cursorColor: '#22c55e',
+      waveColor: '#3b3566',
+      progressColor: '#22d3ee',
+      cursorColor: '#a855f7',
       barWidth: 2,
       barGap: 1,
       barRadius: 2,

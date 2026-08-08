@@ -24,7 +24,7 @@ export default function Problems({ result, onApplyFix }) {
       ) : (
         <div className="findings">
           {findings.map((f, i) => (
-            <div className="finding" key={i}>
+            <div className="finding" key={i} style={{ '--i': Math.min(i, 12) }}>
               <span className={`finding__dot ${f.severity}`} />
               <div className="finding__body">
                 <div className="finding__top">
