@@ -310,7 +310,33 @@ select:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 .count.warning { color: var(--warning); border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.10); }
 .count.info { color: var(--info); border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.10); }
 
-.findings { display: flex; flex-direction: column; max-height: 580px; overflow: auto; }
+.findings { display: flex; flex-direction: column; max-height: 580px; overflow-y: auto; overflow-x: hidden; }
+
+/* Thin, inset, themed scrollbars so the OS scrollbar never pokes past the
+   cards' rounded corners. The transparent border + content-box clip floats the
+   thumb inward as a slim pill. */
+.findings,
+.editor__backdrop,
+.editor__textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.findings::-webkit-scrollbar,
+.editor__textarea::-webkit-scrollbar { width: 12px; height: 12px; }
+.findings::-webkit-scrollbar-track,
+.editor__textarea::-webkit-scrollbar-track { background: transparent; }
+.findings::-webkit-scrollbar-thumb,
+.editor__textarea::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.findings::-webkit-scrollbar-thumb:hover,
+.editor__textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-faint);
+  background-clip: content-box;
+}
 .finding {
   display: flex;
   gap: 11px;
