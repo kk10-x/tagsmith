@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Proxy API + health to the FastAPI backend during dev so the frontend can use
-// same-origin relative paths (which also work when the SPA is served from the
-// backend container in production).
+// Relative base so the same build works at any mount path — served from root in
+// local dev and behind a /tagsmith/ prefix when a reverse proxy strips it.
+// Runtime URLs are resolved against document.baseURI (see lib/api.js), so no
+// build-time host is baked in. The dev server proxies the API to FastAPI.
 export default defineConfig({
+  base: './',
   plugins: [react()],
   server: {
     proxy: {
