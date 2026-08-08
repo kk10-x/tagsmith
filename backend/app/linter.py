@@ -254,6 +254,11 @@ def _rule_trailing(script: str, tags: list[Tag], findings: list[Finding]) -> Non
         by_line.setdefault(tag.line, []).append(tag)
     for lineno, line_tags in by_line.items():
         raw_line = lines[lineno - 1]
+        # A line that is *only* tags (no spoken words) is a standalone directive
+        # — e.g. "[applause]" or "[gunshot]" triggering a sound effect — not a
+        # trailing tag. Skip it so those legitimate lines aren't flagged.
+        if not any(ch.isalnum() for ch in _TAG_RE.sub(" ", raw_line)):
+            continue
         last = max(line_tags, key=lambda t: t.col_end)
         trailing = raw_line[last.col_end :].strip()
         # A tag is "trailing" if nothing but whitespace / terminal punctuation

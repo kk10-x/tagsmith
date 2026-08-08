@@ -69,6 +69,13 @@ def test_trailing_tag():
     assert len(trailing) == 1
 
 
+def test_standalone_sfx_line_is_not_trailing():
+    # A line that is only a tag is a standalone directive (e.g. a sound effect),
+    # not a trailing tag — it should not be flagged.
+    res = lint("[applause]")
+    assert [f for f in res.findings if f.rule == "trailing-tag"] == []
+
+
 def test_positions_point_at_the_tag():
     # "[WHISPERS]" starts at column 0.
     res = lint("[WHISPERS] hello")
